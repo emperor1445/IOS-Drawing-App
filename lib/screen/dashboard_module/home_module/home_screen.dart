@@ -73,7 +73,7 @@ class HomeScreenState extends State<HomeScreen> {
                       ),
                       const SizedBox(height: 20),
                       Text(
-                        "Unlock more lessons by inviting a friend!",
+                        "If you enjoy using AR Draw, please take a moment to share with a friend.",
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 18,
@@ -96,7 +96,7 @@ class HomeScreenState extends State<HomeScreen> {
                           RouteHelper.instance.gotoReferralScreen();
                         },
                         child: Text(
-                          "Refer Now",
+                          "Share Now",
                           style: const TextStyle(
                             fontSize: 16,
                             color: Colors.white,
@@ -224,8 +224,7 @@ class HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   buildCategoryView(
-                      homeController?.imagesMap['aesthetics'], 'Aesthetics',
-                      isRefer: false),
+                      homeController?.imagesMap['aesthetics'], 'Aesthetics'),
                   buildCategoryView(
                       homeController?.imagesMap['animals'], 'Animals'),
                   buildCategoryView(
@@ -490,108 +489,75 @@ class HomeScreenState extends State<HomeScreen> {
             )));
   }
 
-Widget buildCategoryView(List<String>? imagesMap, String title, {bool isRefer = true}) {
-  return FutureBuilder<bool>(
-    future: _isReferralComplete(), // Check referral status asynchronously
-    builder: (context, snapshot) {
-      bool isReferralComplete = snapshot.data ?? false;
-
-      return Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(
-                horizontal: DimensPadding.paddingNormal),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                AppText(
-                  title,
-                  fontWeight: FontWeight.w600,
-                  fontSize: Dimens.textSizeMedium,
-                ),
-                Row(
-                  children: [
-                    // Show lock only for non-free categories if referral is not complete
-                    if (title.toLowerCase() != 'aesthetics' && !isReferralComplete)
-                      Padding(
-                        padding: const EdgeInsets.only(right: 8.0),
-                        child: Icon(Icons.lock, color: AppColorConstant.appGrey),
-                      ),
-                    InkWell(
-                      onTap: () {
-                        if (title.toLowerCase() != 'aesthetics' && isRefer && !isReferralComplete) {
-                          _showReferralDialog(show: false); // Show referral dialog
-                        } else {
-                          RouteHelper.instance.gotoCategoryScreen(imagesMap, title);
-                        }
-                      },
-                      child: AppText(AppStringConstant.viewAll,
-                          fontWeight: FontWeight.w600),
-                    ),
-                  ],
-                ),
-              ],
+Widget buildCategoryView(List<String>? imagesMap, String title) {
+  return Column(
+    children: [
+      Padding(
+        padding:
+            const EdgeInsets.symmetric(horizontal: DimensPadding.paddingNormal),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            AppText(
+              title,
+              fontWeight: FontWeight.w600,
+              fontSize: Dimens.textSizeMedium,
             ),
-          ),
-          SizedBox(height: Dimens.heightExtraSmall),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: List.generate(
-                5,
-                (index) => Padding(
-                  padding: EdgeInsets.only(
-                    right: DimensPadding.paddingMedium,
-                    left: index == 0 ? DimensPadding.paddingNormal : 0,
+            InkWell(
+              onTap: () {
+                RouteHelper.instance.gotoCategoryScreen(imagesMap, title);
+              },
+              child: AppText(
+                AppStringConstant.viewAll,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
+      SizedBox(height: Dimens.heightExtraSmall),
+      SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: List.generate(
+            5,
+            (index) => Padding(
+              padding: EdgeInsets.only(
+                right: DimensPadding.paddingMedium,
+                left: index == 0 ? DimensPadding.paddingNormal : 0,
+              ),
+              child: InkWell(
+                onTap: () {
+                  RouteHelper.instance.gotoPreviewScreen(
+                    imagePath: imagesMap![index],
+                    isImage: false,
+                    isText: false,
+                  );
+                },
+                child: Container(
+                  height: Dimens.heightVeryLarge,
+                  width: Dimens.WidthVeryLarge,
+                  decoration: BoxDecoration(
+                    borderRadius:
+                        BorderRadius.circular(Dimens.mediumBorderRadius),
+                    border: Border.all(color: AppColorConstant.appGrey),
                   ),
-                  child: InkWell(
-                    onTap: () {
-                      if (title.toLowerCase() == 'aesthetics') {
-                        // Aesthetics category: All lessons are free
-                        RouteHelper.instance.gotoPreviewScreen(
-                          imagePath: imagesMap![index],
-                          isImage: false,
-                          isText: false,
-                        );
-                      } else {
-                        // Other categories: Locked unless referrals are complete
-                        if (isReferralComplete) {
-                          RouteHelper.instance.gotoPreviewScreen(
-                            imagePath: imagesMap![index],
-                            isImage: false,
-                            isText: false,
-                          );
-                        } else {
-                          _showReferralDialog(show: false);
-                        }
-                      }
-                    },
-                    child: Container(
-                      height: Dimens.heightVeryLarge,
-                      width: Dimens.WidthVeryLarge,
-                      decoration: BoxDecoration(
-                        borderRadius:
-                            BorderRadius.circular(Dimens.mediumBorderRadius),
-                        border: Border.all(color: AppColorConstant.appGrey),
-                      ),
-                      child: ClipRRect(
-                        borderRadius:
-                            BorderRadius.circular(Dimens.mediumBorderRadius),
-                        child: AppImageAsset(
-                          fit: BoxFit.fill,
-                          image: imagesMap?[index] ?? "",
-                        ),
-                      ),
+                  child: ClipRRect(
+                    borderRadius:
+                        BorderRadius.circular(Dimens.mediumBorderRadius),
+                    child: AppImageAsset(
+                      fit: BoxFit.fill,
+                      image: imagesMap?[index] ?? "",
                     ),
                   ),
                 ),
               ),
             ),
           ),
-          SizedBox(height: Dimens.heightMediumSmall),
-        ],
-      );
-    },
+        ),
+      ),
+      SizedBox(height: Dimens.heightMediumSmall),
+    ],
   );
 }
 }

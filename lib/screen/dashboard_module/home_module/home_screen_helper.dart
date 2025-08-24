@@ -15,12 +15,13 @@ class HomeScreenHelper {
 
   HomeScreenHelper(this.state) {
     staticDataModel = [
+      // 🔹 More Apps (Developer App Store Page)
       SettingItemModel(
         image: AppAsset.icMoreApp,
         color: AppColorConstant.appChromeYellow,
         title: AppStringConstant.moreApp,
         onTap: () async {
-          const url = 'https://play.google.com/store/apps/dev?id=6152631053281890644&hl=en'; // Placeholder URL
+          const url = 'https://apps.apple.com/developer/your-developer-id'; 
           if (await canLaunchUrl(Uri.parse(url))) {
             await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
           } else {
@@ -28,21 +29,26 @@ class HomeScreenHelper {
           }
         },
       ),
+
+      // 🔹 Share App (App Store Link)
       SettingItemModel(
         image: AppAsset.icShare,
         color: AppColorConstant.appCarolinaBlue,
         title: AppStringConstant.shareApp,
         onTap: () async {
-          const String playStoreUrl = 'https://play.google.com/store/apps/details?id=com.ar.drawing.sketch.paint.anime.art.trace&hl=en';
-          await Share.share(playStoreUrl);
+          const String appStoreUrl =
+              'https://apps.apple.com/app/your-app-id'; 
+          await Share.share(appStoreUrl);
         },
-    ),
+      ),
+
+      // 🔹 Rate Us (App Store Review Page)
       SettingItemModel(
         image: AppAsset.icRate,
         color: AppColorConstant.appYellow,
         title: AppStringConstant.rateUs,
         onTap: () async {
-          const url = 'https://play.google.com/store/apps/details?id=com.ar.drawing.sketch.paint.anime.art.trace&hl=en';
+          const url = 'https://apps.apple.com/app/your-app-id?action=write-review';
           if (await canLaunchUrl(Uri.parse(url))) {
             await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
           } else {
@@ -50,25 +56,23 @@ class HomeScreenHelper {
           }
         },
       ),
+
+      // 🔹 Privacy Policy
       SettingItemModel(
         image: AppAsset.icPrivacy,
         color: AppColorConstant.appStrawberryPink,
         title: AppStringConstant.privacyPolicy,
-        onTap: () => RouteHelper.instance.gotoWebView(appbarTitle: AppStringConstant.privacyPolicy),
+        onTap: () => RouteHelper.instance
+            .gotoWebView(appbarTitle: AppStringConstant.privacyPolicy),
       ),
 
-      SettingItemModel(
-        image: AppAsset.icRefer,
-        color: AppColorConstant.appStrawberryPink,
-        title: AppStringConstant.refer,
-        onTap: () => RouteHelper.instance.gotoReferralScreen(),
-      ),
-
+      // 🔹 Terms & Conditions
       SettingItemModel(
         image: AppAsset.icTerms,
         color: AppColorConstant.appIrisBlue,
         title: AppStringConstant.termsAndConditions,
-        onTap: () => RouteHelper.instance.gotoWebView(appbarTitle: AppStringConstant.termsAndConditions),
+        onTap: () => RouteHelper.instance
+            .gotoWebView(appbarTitle: AppStringConstant.termsAndConditions),
       ),
     ];
   }

@@ -52,7 +52,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     'Current screen --> $runtimeType'.logs();
     return GetMaterialApp(
-      title: 'AI Draw',
+      title: 'AR Draw',
       debugShowCheckedModeBanner: false,
       translations: AppTranslations(),
       locale: Locale(LocalisationEnum.en.name),

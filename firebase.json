@@ -1,0 +1,33 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "drawing-app-f806d",
+          "appId": "1:677936469385:android:aa8fb57d1971f657ce7d58",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "drawing-app-f806d",
+          "configurations": {
+            "android": "1:677936469385:android:aa8fb57d1971f657ce7d58",
+            "ios": "1:677936469385:ios:1bae90f0818d1472ce7d58",
+            "macos": "1:677936469385:ios:1bae90f0818d1472ce7d58",
+            "web": "1:677936469385:web:c64f6ea7c829014ece7d58",
+            "windows": "1:677936469385:web:a178e6514b3bcdb1ce7d58"
+          }
+        }
+      }
+    }
+  },
+  "hosting": {
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "677936469385",
+    "project_id": "drawing-app-f806d",
+    "storage_bucket": "drawing-app-f806d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:677936469385:android:aa8fb57d1971f657ce7d58",
+        "android_client_info": {
+          "package_name": "com.ar.drawing.sketch.paint.anime.art.trace"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC3a35HL0d4Xx82ZBEr3BO-QiBYXeKMIjQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

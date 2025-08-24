@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Redirecting to the app...</title>
+    <script>
+      const refCode = new URLSearchParams(window.location.search).get("ref");
+
+      const customUrl = `ardraw://referral?ref=${refCode}`;
+      const playStoreUrl = `https://play.google.com/store/apps/details?id=com.ar.drawing.sketch.paint.anime.art.trace`;
+
+      // Try to open the app
+      window.location.href = customUrl;
+
+      // Fallback to Play Store after delay
+      setTimeout(() => {
+        window.location.href = playStoreUrl;
+      }, 2000);
+    </script>
+  </head>
+  <body>
+    <p>Redirecting...</p>
+  </body>
+</html>

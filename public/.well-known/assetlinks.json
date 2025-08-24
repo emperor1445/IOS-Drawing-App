@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.ar.drawing.sketch.paint.anime.art.trace",
+      "sha256_cert_fingerprints": [
+        "8D:52:92:26:47:46:06:04:23:71:06:E7:65:89:78:DF:0D:66:2E:C0:C3:03:4A:D7:06:34:72:0D:DC:22:13:89"
+      ]
+    }
+  }
+]

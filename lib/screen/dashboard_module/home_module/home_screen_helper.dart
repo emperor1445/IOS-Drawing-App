@@ -76,4 +76,10 @@ class HomeScreenHelper {
       ),
     ];
   }
+
+    /// 🔹 Reusable share function
+  static Future<void> shareApp() async {
+    const String appStoreUrl = 'https://apps.apple.com/app/your-app-id';
+    await Share.share(appStoreUrl);
+  }
 }

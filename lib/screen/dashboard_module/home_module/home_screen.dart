@@ -11,14 +11,14 @@ import 'package:cc_draw_ai/app/widgets/app_text.dart';
 import 'package:cc_draw_ai/app_routes/route_helper.dart';
 import 'package:cc_draw_ai/controller/home_controller.dart';
 import 'package:cc_draw_ai/screen/dashboard_module/home_module/home_screen_helper.dart';
-import 'package:cc_draw_ai/service/referral_service.dart';
+// import 'package:cc_draw_ai/service/referral_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key}); 
 
   @override
   State<HomeScreen> createState() => HomeScreenState();
@@ -32,12 +32,6 @@ class HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _checkFirstTimeUser();
-  }
-
-  Future<bool> _isReferralComplete() async {
-    // Call your ReferralService here
-    return await ReferralService()
-        .hasCompletedReferrals(); // assuming this exists
   }
 
     void _showReferralDialog({bool show = true}) {
@@ -73,7 +67,7 @@ class HomeScreenState extends State<HomeScreen> {
                       ),
                       const SizedBox(height: 20),
                       Text(
-                        "If you enjoy using AR Draw, please take a moment to share with a friend.",
+                        "If you enjoy using AR Drawing , please take a moment to share with a friend.",
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 18,
@@ -91,9 +85,9 @@ class HomeScreenState extends State<HomeScreen> {
                             borderRadius: BorderRadius.circular(10.0),
                           ),
                         ),
-                        onPressed: () {
+                        onPressed: () async {
                           Navigator.of(context).pop();
-                          RouteHelper.instance.gotoReferralScreen();
+                            await HomeScreenHelper.shareApp();  // ✅ direct call
                         },
                         child: Text(
                           "Share Now",

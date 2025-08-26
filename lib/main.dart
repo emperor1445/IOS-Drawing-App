@@ -6,7 +6,6 @@ import 'package:cc_draw_ai/app/localization/app_localization.dart';
 import 'package:cc_draw_ai/app_routes/route_constant.dart';
 import 'package:cc_draw_ai/firebase_api.dart';
 import 'package:cc_draw_ai/firebase_options.dart';
-import 'package:cc_draw_ai/service/referral_service.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -31,13 +30,13 @@ Future<void> initFirebaseServices() async {
     await FirebaseApi().initNotification();
     await SharedPreferences.getInstance();
 
-    final referralService = ReferralService();
+    // final referralService = ReferralService();
 
-    // Step 1: Save user’s own referral data
-    await referralService.saveReferralData();
+    // // Step 1: Save user’s own referral data
+    // await referralService.saveReferralData();
 
-    // ✅ Step 2: Handle incoming referral link (from Android intent)
-    await referralService.handleInitialIntent(); // 👈 Add this line
+    // // ✅ Step 2: Handle incoming referral link (from Android intent)
+    // await referralService.handleInitialIntent(); // 👈 Add this line
 
   } catch (e) {
     print('🔥 Firebase Initialization Error: $e');

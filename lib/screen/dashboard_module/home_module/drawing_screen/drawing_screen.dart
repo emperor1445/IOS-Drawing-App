@@ -3,7 +3,6 @@ import 'package:cc_draw_ai/app/constant/color_constant.dart';
 import 'package:cc_draw_ai/app/constant/string_constant.dart';
 import 'package:cc_draw_ai/app/helper/extension_helper.dart';
 import 'package:cc_draw_ai/app/utills/dimension.dart';
-import 'package:cc_draw_ai/app/utills/referral_utils.dart';
 import 'package:cc_draw_ai/app/widgets/app_app_bar.dart';
 import 'package:cc_draw_ai/app/widgets/app_image_asset.dart';
 import 'package:cc_draw_ai/app/widgets/app_text.dart';
@@ -35,19 +34,18 @@ class DrawingScreenState extends State<DrawingScreen> {
           return Scaffold(
             appBar: AppAppBar(appbarTitle: AppStringConstant.drawing),
             body: Padding(
-              padding: const EdgeInsets.symmetric(
-                  horizontal: DimensPadding.paddingNormal),
+              padding: const EdgeInsets.symmetric(horizontal: DimensPadding.paddingNormal),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   buildImagePickerView(),
-                  SizedBox(height: Dimens.heightMediumSmall),
-                  AppText(
+                  const SizedBox(height: Dimens.heightMediumSmall),
+                  const AppText(
                     AppStringConstant.categories,
                     fontWeight: FontWeight.w600,
                     fontSize: Dimens.textSizeMedium,
                   ),
-                  SizedBox(height: Dimens.heightVerySmall),
+                  const SizedBox(height: Dimens.heightVerySmall),
                   buildCategoryList()
                 ],
               ),
@@ -60,39 +58,22 @@ class DrawingScreenState extends State<DrawingScreen> {
     return Expanded(
       child: GridView.builder(
         shrinkWrap: true,
-        physics: NeverScrollableScrollPhysics(),
+        physics: const NeverScrollableScrollPhysics(),
         itemCount: drawingController?.imagesMap.keys.length,
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 3, mainAxisSpacing: 10, crossAxisSpacing: 10),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, mainAxisSpacing: 10, crossAxisSpacing: 10),
         itemBuilder: (context, index) {
           String? category = drawingController?.imagesMap.keys.elementAt(index);
           String? firstImage = drawingController?.imagesMap[category]!.first;
-
-          // there should also be a logic to open these lessons if referral completed.
-          return GestureDetector(
-            onTap: () async {
-              final isAesthetics =
-                  (category.trim().toLowerCase() == 'aesthetics');
-              if (isAesthetics || await isReferralComplete()) {
-                RouteHelper.instance.gotoCategoryScreen(
-                  drawingController?.imagesMap[category],
-                  category.capitalizeFirst!,
-                );
-              } else {
-                showReferralDialog(context);
-              }
-            },
+          return GestureDetector(onTap: () => RouteHelper.instance.gotoCategoryScreen(drawingController?.imagesMap[category], category.capitalizeFirst!),
             child: Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(Dimens.defaultBorderRadius),
-                border:
-                    Border.all(color: drawingController!.imageColorMap![index]),
+                border: Border.all(color: drawingController!.imageColorMap![index]),
               ),
               child: Stack(
                 children: [
                   ClipRRect(
-                    borderRadius:
-                        BorderRadius.circular(Dimens.defaultBorderRadius),
+                    borderRadius: BorderRadius.circular(Dimens.defaultBorderRadius),
                     child: AppImageAsset(image: firstImage!),
                   ),
                   Positioned(
@@ -103,15 +84,12 @@ class DrawingScreenState extends State<DrawingScreen> {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: drawingController!.imageColorMap?[index],
-                        borderRadius: BorderRadius.only(
-                          bottomLeft:
-                              Radius.circular(Dimens.defaultBorderRadius),
-                          bottomRight:
-                              Radius.circular(Dimens.defaultBorderRadius),
+                        borderRadius: const BorderRadius.only(
+                          bottomLeft: Radius.circular(Dimens.defaultBorderRadius),
+                          bottomRight: Radius.circular(Dimens.defaultBorderRadius),
                         ),
                       ),
-                      child: AppText(category!.capitalizeFirst!,
-                          color: AppColorConstant.appWhite),
+                      child: AppText(category!.capitalizeFirst!, color: AppColorConstant.appWhite),
                     ),
                   ),
                 ],
@@ -134,7 +112,7 @@ class DrawingScreenState extends State<DrawingScreen> {
             background: AppAsset.galleryBackGround,
             foreground: AppAsset.icGallery,
             title: AppStringConstant.gallery),
-        SizedBox(width: Dimens.widthVerySmall),
+        const SizedBox(width: Dimens.widthVerySmall),
         buildOptions(
             onTap: () async {
               await drawingController?.getImageFromCamera();
@@ -147,11 +125,7 @@ class DrawingScreenState extends State<DrawingScreen> {
     );
   }
 
-  Widget buildOptions(
-      {required VoidCallback? onTap,
-      required String background,
-      required String foreground,
-      required String title}) {
+  Widget buildOptions({required VoidCallback? onTap, required String background, required String foreground, required String title}) {
     return Expanded(
       child: InkWell(
           onTap: onTap,
@@ -163,7 +137,7 @@ class DrawingScreenState extends State<DrawingScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   AppImageAsset(image: foreground),
-                  SizedBox(width: Dimens.widthVerySmall),
+                  const SizedBox(width: Dimens.widthVerySmall),
                   AppText(
                     title,
                     color: AppColorConstant.appWhite,

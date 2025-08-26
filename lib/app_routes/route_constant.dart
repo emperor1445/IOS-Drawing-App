@@ -6,7 +6,6 @@ import 'package:cc_draw_ai/screen/dashboard_module/home_module/drawing_screen/dr
 import 'package:cc_draw_ai/screen/dashboard_module/home_module/favorite_screen/favorite_screen.dart';
 import 'package:cc_draw_ai/screen/dashboard_module/home_module/home_screen.dart';
 import 'package:cc_draw_ai/screen/dashboard_module/home_module/photo_sketch_screen/photo_sketch_screen.dart';
-import 'package:cc_draw_ai/screen/dashboard_module/home_module/referral.dart';
 import 'package:cc_draw_ai/screen/dashboard_module/home_module/text_sketch_screen/text_sketch_screen.dart';
 import 'package:cc_draw_ai/screen/dashboard_module/how_to_use/how_to_use_screen.dart';
 import 'package:cc_draw_ai/screen/dashboard_module/preview_module/preview_screen.dart';
@@ -54,7 +53,6 @@ mixin GetPageRouteHelper {
     GetPage(name: RouteConstant.webView, page: () => const WebViewHelper()),
 
     GetPage(name: RouteConstant.rateUs, page: () => const RateUsOnboardingScreen()),
-    GetPage(name: RouteConstant.refer, page: () => ReferralScreen()),
 
   ];
 }

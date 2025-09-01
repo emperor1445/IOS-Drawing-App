@@ -21,9 +21,11 @@ class HomeScreenHelper {
         color: AppColorConstant.appChromeYellow,
         title: AppStringConstant.moreApp,
         onTap: () async {
-          const url = 'https://apps.apple.com/developer/your-developer-id'; 
+          const url =
+              'https://apps.apple.com/developer/a0bd24d8-a385-4ca1-86f4-9163d79cc31e';
           if (await canLaunchUrl(Uri.parse(url))) {
-            await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+            await launchUrl(Uri.parse(url),
+                mode: LaunchMode.externalApplication);
           } else {
             'Could not launch $url'.showError();
           }
@@ -37,7 +39,7 @@ class HomeScreenHelper {
         title: AppStringConstant.shareApp,
         onTap: () async {
           const String appStoreUrl =
-              'https://apps.apple.com/app/your-app-id'; 
+              'https://apps.apple.com/us/app/ar-drawing-trace-and-draw/id6751819597';
           await Share.share(appStoreUrl);
         },
       ),
@@ -48,9 +50,11 @@ class HomeScreenHelper {
         color: AppColorConstant.appYellow,
         title: AppStringConstant.rateUs,
         onTap: () async {
-          const url = 'https://apps.apple.com/app/your-app-id?action=write-review';
+          const url =
+              'https://apps.apple.com/us/app/ar-drawing-trace-and-draw/id6751819597?action=write-review';
           if (await canLaunchUrl(Uri.parse(url))) {
-            await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+            await launchUrl(Uri.parse(url),
+                mode: LaunchMode.externalApplication);
           } else {
             'Could not launch $url'.showError();
           }
@@ -77,7 +81,7 @@ class HomeScreenHelper {
     ];
   }
 
-    /// 🔹 Reusable share function
+  /// 🔹 Reusable share function
   static Future<void> shareApp() async {
     const String appStoreUrl = 'https://apps.apple.com/app/your-app-id';
     await Share.share(appStoreUrl);
